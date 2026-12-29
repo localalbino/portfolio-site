@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/*
+ * Firefly (dark, default) & Dragonfly Light colorscheme tokens
+ * Derived from Neovim lua/firefly/palette.lua and lua/dragonfly/palette.lua.
+ *
+ * Tailwind v4 @theme exposes every token below both as a CSS variable (var(--color-*))
+ * and as standard Tailwind utilities (bg-*, text-*, ring-*, decoration-*, etc.)
+ * including opacity modifiers (e.g. bg-accent/15, decoration-link/55).
+ */
+@theme {
+  /* Surfaces — Firefly dark neutral grays (darkest -> lightest) */
+  --color-surface-dark: #0e0f11;
+  --color-surface: #131416;
+  --color-surface-float: #18191c;
+  --color-surface-alt: #1d1e21;
+  --color-surface-cursor: #251f19;
+  --color-surface-visual: #2e2f33;
+  --color-surface-search: #4f4330;
+
+  /* Foregrounds — Firefly faintly warm grays */
+  --color-fg: #d8d1c4;
+  --color-fg-strong: #e6decf;
+  --color-fg-sand: #ecd1a0;
+  --color-fg-dim: #a8a093;
+  --color-fg-muted: #78726a;
+  --color-fg-subtle: #57524b;
+
+  /* Raw Firefly palette — warm saturated accents */
+  --color-firefly-red: #ff6459;
+  --color-firefly-orange: #ff9a3c;
+  --color-firefly-yellow: #ffcb47;
+  --color-firefly-green: #a4dc5a;
+  --color-firefly-pink: #e597b6;
+  --color-firefly-peach: #ffb487;
+
+  /* Raw Dragonfly Light palette — cool purples, blues, and crisp botanical contrast */
+  --color-dragonfly-purple: #6b42d6;
+  --color-dragonfly-blue: #1866cf;
+  --color-dragonfly-cyan: #09738a;
+  --color-dragonfly-pink: #b33477;
+  --color-dragonfly-yellow: #8f5f00;
+  --color-dragonfly-green: #3b7518;
+  --color-dragonfly-red: #c92644;
+  --color-dragonfly-orange: #b54d12;
+
+  /* Diff / status tints */
+  --color-diff-add: #1c3321;
+  --color-diff-change: #352c1b;
+  --color-diff-delete: #3f1d20;
+
+  /* Typography stacks — unified terminal monospace grid with JetBrains Mono */
+  --font-sans: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/*
+ * Semantic role aliases (mirrors the role mappings in Neovim palette.lua).
+ * Exposed both as Tailwind utilities (text-accent, bg-accent/15, etc.) and as
+ * CSS custom properties on :root (var(--color-accent), var(--color-link), etc.).
+ * Reassign a role here (or in [data-theme="light"]) to recolor it globally.
+ */
+@theme {
+  --color-accent: var(--color-firefly-orange);
+  --color-link: var(--color-firefly-peach);
+  --color-link-hover: var(--color-firefly-yellow);
+  --color-code: var(--color-firefly-green);
+
+  --color-keyword: var(--color-firefly-red);
+  --color-func: var(--color-firefly-orange);
+  --color-type: var(--color-firefly-yellow);
+  --color-number: var(--color-firefly-pink);
+  --color-string: var(--color-firefly-green);
+  --color-special: var(--color-firefly-peach);
+
+  --color-error: var(--color-firefly-red);
+  --color-warning: var(--color-firefly-orange);
+  --color-info: var(--color-firefly-peach);
+  --color-success: var(--color-firefly-green);
+}
+
+/*
+ * Dragonfly Light theme — light adaptation of Neovim lua/dragonfly/palette.lua.
+ * Crisp cool violet-tinted paper surfaces, deep cool ink foregrounds, and
+ * WCAG-AA contrast-tuned purple, blue, cyan, pink, amber, and green accents.
+ */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces (cool mist & paper with subtle blue-violet tint) */
+  --color-surface-dark: #eaedf6;
+  --color-surface: #f6f7fc;
+  --color-surface-float: #ffffff;
+  --color-surface-alt: #e5e8f4;
+  --color-surface-cursor: #e2eafc;
+  --color-surface-visual: #d4d8f0;
+  --color-surface-search: #cce0ff;
+
+  /* Foregrounds (deep cool slate-indigo inks; fg-sand maps to dragonfly periwinkle) */
+  --color-fg: #24273a;
+  --color-fg-strong: #141624;
+  --color-fg-sand: #424da8;
+  --color-fg-dim: #4a4e69;
+  --color-fg-muted: #5f6482;
+  --color-fg-subtle: #787d9c;
+
+  /* Raw Dragonfly Light palette (re-declared here so Tailwind never tree-shakes them) */
+  --color-dragonfly-purple: #6b42d6;
+  --color-dragonfly-blue: #1866cf;
+  --color-dragonfly-cyan: #09738a;
+  --color-dragonfly-pink: #b33477;
+  --color-dragonfly-yellow: #8f5f00;
+  --color-dragonfly-green: #3b7518;
+  --color-dragonfly-red: #c92644;
+  --color-dragonfly-orange: #b54d12;
+
+  /* Semantic roles (mirrors lua/dragonfly/palette.lua & lua/dragonfly/init.lua) */
+  --color-accent: var(--color-dragonfly-purple);
+  --color-link: var(--color-dragonfly-blue);
+  --color-link-hover: var(--color-dragonfly-cyan);
+  --color-code: var(--color-dragonfly-green);
+
+  --color-keyword: var(--color-dragonfly-purple);
+  --color-func: var(--color-dragonfly-blue);
+  --color-type: var(--color-dragonfly-yellow);
+  --color-number: var(--color-dragonfly-pink);
+  --color-string: var(--color-dragonfly-green);
+  --color-special: var(--color-dragonfly-cyan);
+
+  --color-error: var(--color-dragonfly-red);
+  --color-warning: var(--color-dragonfly-orange);
+  --color-info: var(--color-dragonfly-blue);
+  --color-success: var(--color-dragonfly-green);
+
+  /* Diff / status tints */
+  --color-diff-add: #dff2dc;
+  --color-diff-change: #dce6fa;
+  --color-diff-delete: #fadce3;
+}
+
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-surface);
+    color: var(--color-fg);
+    font-family: var(--font-mono);
+    font-feature-settings: "liga" 0, "calt" 0;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-surface);
+    color: var(--color-fg);
+  }
+
+  #root {
+    display: flex;
+    min-height: 100dvh;
+    flex-direction: column;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+    font-feature-settings: "liga" 1, "calt" 1;
+  }
+
+  ::selection {
+    background-color: var(--color-surface-visual);
+    color: var(--color-fg-strong);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.terminal-list > li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.terminal-list > li::before {
+  content: "-";
+  position: absolute;
+  left: 0;
+  color: var(--color-keyword);
+  font-weight: 700;
+}
+
+.terminal-list-ordered {
+  counter-reset: terminal-item;
+}
+
+.terminal-list-ordered > li {
+  position: relative;
+  padding-left: 2.5rem;
+  counter-increment: terminal-item;
+}
+
+.terminal-list-ordered > li::before {
+  content: counter(terminal-item, decimal-leading-zero) ".";
+  position: absolute;
+  left: 0;
+  color: var(--color-keyword);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
